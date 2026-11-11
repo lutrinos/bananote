@@ -4,6 +4,7 @@
 
 #import "@preview/pergamon:0.7.1": *
 #import "@preview/showybox:2.0.4": showybox
+#import "@preview/deixis:0.2.0": short as dx
 
 #let sans = ("New Computer Modern Sans", "Libertinus Serif")
 #let sans-weight = 800
@@ -37,19 +38,39 @@
   )
 }
 
-#let note(
+#let bananote(
   title: none,
+  lang: "en",
   authors: (),
   date: datetime.today(),
   version: none,
   highlight-by: (),
   banana-color: yellow,
   equation-numbering: none,
+  enum-numbering: "1.a)",
+  margin: (x: 2.5cm, y: 3cm),
   doc
 ) = {
-  set text(font: serif, size: text-size)
-  set page(margin: (x: 2.5cm, y: 3cm), numbering: "1")
+  set enum(numbering: enum-numbering)
+  set text(font: serif, size: text-size, lang: lang)
+  set page(margin: margin, numbering: "1")
   set par(first-line-indent: 0em, spacing: 1.4em, justify: true, leading: 0.7em)
+
+  // DEIXIS
+  show: dx.setup-notes
+
+  dx.configure(
+    stroke: (
+      inline-mark: 0pt,
+      inset-note: 0.5pt + banana-color,
+      rest: red + 1pt
+    ),
+    fill: (
+      inline-mark: banana-color.lighten(70%),
+      region-mark: banana-color.lighten(70%)
+    ),
+    radius: 0pt
+  )
 
   // TITLE AND AUTHORS
   if title != none {
@@ -141,7 +162,6 @@
     it
   })
 
-
   refsection(format-citation: fcite.format-citation, doc)
 }
 
@@ -164,6 +184,7 @@
   v(0.5em)
 }
 
+// Box
 #let box(
   title: none,
   footer: "",
