@@ -5,6 +5,9 @@
 #import "@preview/pergamon:0.7.1": *
 #import "@preview/showybox:2.0.4": showybox
 #import "@preview/deixis:0.2.0": short as dx
+#import "@preview/codly:1.3.0": *
+#import "@preview/codly-languages:0.1.1": *
+#import "@preview/lovelace:0.3.0": *
 
 #let sans = ("New Computer Modern Sans", "Libertinus Serif")
 #let sans-weight = 800
@@ -32,7 +35,7 @@
 
 #let print-bananote-bibliography() = {
   print-bibliography(
-    format-reference: fref, 
+    format-reference: fref,
     sorting: "nyt",
     label-generator: fcite.label-generator,
   )
@@ -58,6 +61,16 @@
 
   // DEIXIS
   show: dx.setup-notes
+
+  // CODLY
+  show: codly-init.with()
+
+  codly(
+    radius: 0pt,
+    zebra-fill: none,
+    languages: codly-languages,
+  )
+
 
   dx.configure(
     stroke: (
@@ -94,19 +107,19 @@
       linebreak()
       affiliation
       if i == 0 and version != none {
-        h(1fr) 
+        h(1fr)
         [Version #version]
       }
     }
     parbreak()
   }
-  
+
   // FORMAT HEADINGS
   set heading(numbering: "1.1 ")
   let heading-size = 12pt
   show heading.where(level: 1): it => {
     v(2em, weak: true)
-    
+
     block(below: 1em)[ // block ensures that title and yellow box stay together on pagebreaks
       #place(dx:-3mm-2em, dy:-3.5pt)[
         #box(width: 2em)[
@@ -114,10 +127,10 @@
               align(right)[
                   #box(fill: banana-color, width: 1em, height: 1em)[
                     #if it.numbering != none {
-                      align(center+horizon,            
+                      align(center+horizon,
                         text(font: sans, weight: sans-weight, size: heading-size, [#counter(heading).get().first()])
                       )
-                    } 
+                    }
                   ]
               ]
             }
@@ -128,7 +141,7 @@
     ]
     // v(-0.2em)
   }
-  
+
   show heading.where(level: 2): set text(font: sans, weight: sans-weight, size: heading-size)
   show heading.where(level: 2): set block(below: 1em, above: 2em)
   show heading.where(level: 3): set text(font: sans, weight: sans-weight)
@@ -142,7 +155,7 @@
   set figure(placement: top)
 
   // SOME STYLES
-  show regex("=([^=]+)="): it => highlight(it.text.slice(1, -1), fill: banana-color.lighten(70%), extent: 2pt) 
+  show regex("=([^=]+)="): it => highlight(it.text.slice(1, -1), fill: banana-color.lighten(70%), extent: 2pt)
   set math.equation(numbering: equation-numbering)
 
   // PERGAMON
@@ -220,3 +233,20 @@
     #body
   ]
 }
+
+#let pseudocode(title: "", body) = figure(
+  kind: "algorithm",
+  supplement: "Algorithme",
+  caption: title,
+
+  pseudocode-list(
+    // target: 100%,
+    booktabs: true,
+    title: title + h(1fr),
+    line-numbering: none,
+    indentation: 1.4em,
+    line-gap: 0.8em,
+    hooks: .5em,
+    body,
+  ),
+)
