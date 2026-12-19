@@ -25,8 +25,8 @@
   print-date-after-authors: true,
   reference-label: fcite.reference-label,
   suppress-fields: (
-    "*": ("month", "day",),
-    "inproceedings": ("editor", "publisher", "pages", "location")
+    "*": ("month", "day"),
+    "inproceedings": ("editor", "publisher", "pages", "location"),
   ),
   eval-scope: ("todo": x => text(fill: red, x)),
   bibstring: ("in": "In"),
@@ -52,7 +52,7 @@
   equation-numbering: none,
   enum-numbering: "1.a)",
   margin: (x: 2.5cm, y: 3cm),
-  doc
+  doc,
 ) = {
   set enum(numbering: enum-numbering)
   set text(font: serif, size: text-size, lang: lang)
@@ -62,6 +62,19 @@
   // DEIXIS
   show: dx.setup-notes
 
+  dx.configure(
+    stroke: (
+      inline-mark: 0pt,
+      inset-note: 0.5pt + banana-color,
+      rest: red + 1pt,
+    ),
+    fill: (
+      inline-mark: banana-color.lighten(70%),
+      region-mark: banana-color.lighten(70%),
+    ),
+    radius: 0pt,
+  )
+
   // CODLY
   show: codly-init.with()
 
@@ -69,20 +82,6 @@
     radius: 0pt,
     zebra-fill: none,
     languages: codly-languages,
-  )
-
-
-  dx.configure(
-    stroke: (
-      inline-mark: 0pt,
-      inset-note: 0.5pt + banana-color,
-      rest: red + 1pt
-    ),
-    fill: (
-      inline-mark: banana-color.lighten(70%),
-      region-mark: banana-color.lighten(70%)
-    ),
-    radius: 0pt
   )
 
   // TITLE AND AUTHORS
@@ -94,7 +93,6 @@
   for (i, author) in authors.enumerate() {
     let name = if type(author) == array { author.at(0) } else { author }
     let affiliation = if type(author) == array and author.len() > 1 { author.at(1) } else { "" }
-
 
     text(size: text-size, weight: "bold", name)
     if i == 0 and date != none {
@@ -121,19 +119,19 @@
     v(2em, weak: true)
 
     block(below: 1em)[ // block ensures that title and yellow box stay together on pagebreaks
-      #place(dx:-3mm-2em, dy:-3.5pt)[
+      #place(dx: -3mm - 2em, dy: -3.5pt)[
         #box(width: 2em)[
-            #context {
-              align(right)[
-                  #box(fill: banana-color, width: 1em, height: 1em)[
-                    #if it.numbering != none {
-                      align(center+horizon,
-                        text(font: sans, weight: sans-weight, size: heading-size, [#counter(heading).get().first()])
-                      )
-                    }
-                  ]
+          #context {
+            align(right)[
+              #box(fill: banana-color, width: 1em, height: 1em)[
+                #if it.numbering != none {
+                  align(center + horizon, text(font: sans, weight: sans-weight, size: heading-size, [#(
+                    counter(heading).get().first()
+                  )]))
+                }
               ]
-            }
+            ]
+          }
         ]
       ]
 
@@ -185,7 +183,7 @@
     #place(dx: 2em, dy: -1em, box(
       fill: white,
       inset: 6pt,
-      text(font: sans, weight: sans-weight)[#title]
+      text(font: sans, weight: sans-weight)[#title],
     ))
   ]
   v(-0.2em)
@@ -212,23 +210,23 @@
     title-style: (
       boxed-style: (
         anchor: (x: left, y: horizon),
-        radius: 0pt
+        radius: 0pt,
       ),
-      color: black
+      color: black,
     ),
     frame: (
-        title-color: color,
-        body-color: color.lighten(90%),
-        footer-color: color.lighten(90%),
-        border-color: color.darken(00%),
-        radius: 0pt,
-        thickness: stroke
-      ),
+      title-color: color,
+      body-color: color.lighten(90%),
+      footer-color: color.lighten(90%),
+      border-color: color.darken(00%),
+      radius: 0pt,
+      thickness: stroke,
+    ),
     breakable: true,
     width: width,
     align: center,
     title: title,
-    footer: footer
+    footer: footer,
   )[
     #body
   ]
